@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport & Metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divicom Global Services Limited | Oil &amp; Gas, Construction &amp; Project Management</title>
+  <meta name="description" content="Divicom Global Services Limited delivers excellence across Oil & Gas, Civil & Building Construction, and Project Management in partnership with Global Housing Solutions (GHS)." />
+  <meta property="og:title" content="Divicom Global Services Limited" />
+  <meta property="og:description" content="Building with purpose. Delivering with excellence across Oil & Gas, Civil & Building Construction, and Project Management." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Early Theme Initialization to Prevent Flash of Unstyled Content -->
+  <script>
+    (function () {
+      var STORAGE_KEY = 'divicom-theme-preference';
+      var mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      function getSavedTheme() {
+        try {
+          return localStorage.getItem(STORAGE_KEY);
+        } catch (err) {
+          return null;
+        }
+      }
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      var saved = getSavedTheme();
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved);
+      } else {
+        applyTheme(mediaQuery.matches ? 'dark' : 'light');
+      }
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CSS Custom Properties: Divicom Corporate Branding & GHS Partner Theme
+       ========================================================================== */
+    :root {
+      --divicom-navy: #06215c;
+      --divicom-royal: #0d47a1;
+      --divicom-blue: #1976d2;
+      --divicom-silver: #94a3b8;
+
+      /* Light Theme Tokens */
+      --bg-page: #ffffff;
+      --bg-surface: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-footer: #041436;
+      --text-main: #0b1938;
+      --text-sub: #42526e;
+      --text-muted: #64748b;
+      --border-soft: #dce5f2;
+      --border-strong: #bfd0e8;
+      --accent-pill-bg: rgba(13, 71, 161, 0.08);
+      --accent-pill-text: #0d47a1;
+      --shadow-card: 0 10px 28px rgba(6, 33, 92, 0.07);
+      --shadow-elevated: 0 20px 44px rgba(6, 33, 92, 0.13);
+
+      /* GHS Official Partner Tokens (Vermilion Red #C6281C & Slate Grey) */
+      --ghs-red: #c6281c;
+      --ghs-red-dark: #9e1e14;
+      --ghs-red-soft: rgba(198, 40, 28, 0.1);
+      --ghs-slate: #8d9598;
+      --ghs-charcoal: #2e3438;
+      --ghs-bg: #faf9f8;
+      --ghs-card: #ffffff;
+      --ghs-border: #e6e0db;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #070e1d;
+      --bg-surface: #0c172e;
+      --bg-card: #11203d;
+      --bg-header: rgba(7, 14, 29, 0.94);
+      --bg-footer: #040914;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-soft: #1e3156;
+      --border-strong: #2f4b80;
+      --accent-pill-bg: rgba(56, 189, 248, 0.14);
+      --accent-pill-text: #7dd3fc;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.42);
+      --shadow-elevated: 0 22px 48px rgba(0, 0, 0, 0.62);
+
+      /* GHS Dark Tokens */
+      --ghs-red: #e03b2e;
+      --ghs-red-dark: #b9261b;
+      --ghs-red-soft: rgba(224, 59, 46, 0.16);
+      --ghs-slate: #a5adb0;
+      --ghs-charcoal: #f1f5f9;
+      --ghs-bg: #141213;
+      --ghs-card: #1d1a1b;
+      --ghs-border: #362e30;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-btn {
+      position: relative;
+      padding: 0.5rem 0.25rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover,
+    .nav-btn[aria-current="page"] {
+      color: var(--divicom-blue);
+    }
+
+    html[data-theme="dark"] .nav-btn:hover,
+    html[data-theme="dark"] .nav-btn[aria-current="page"] {
+      color: #60a5fa;
+    }
+
+    .nav-btn[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--divicom-blue);
+    }
+
+    /* Theme Toggle Icon Visibility */
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    html[data-theme="dark"] .icon-sun { display: block; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+
+    /* Surfaces & Cards */
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-elevated);
+      border-color: var(--divicom-blue);
+    }
+
+    .alt-band {
+      background-color: var(--bg-surface);
+      transition: background-color 0.25s ease;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background-color: var(--accent-pill-bg);
+      color: var(--accent-pill-text);
+    }
+
+    /* GHS Distinct Scoped Styling */
+    .ghs-zone {
+      background-color: var(--ghs-bg);
+      border-top: 3px solid var(--ghs-red);
+      border-bottom: 3px solid var(--ghs-red);
+      transition: background-color 0.25s ease;
+    }
+
+    .ghs-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background-color: var(--ghs-red-soft);
+      color: var(--ghs-red);
+    }
+
+    .ghs-card {
+      background-color: var(--ghs-card);
+      border: 1px solid var(--ghs-border);
+      color: var(--ghs-charcoal);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .ghs-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(198, 40, 28, 0.12);
+    }
+
+    .btn-divicom {
+      background: linear-gradient(135deg, var(--divicom-navy) 0%, var(--divicom-royal) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(13, 71, 161, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-divicom:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 12px 24px rgba(13, 71, 161, 0.34);
+    }
+
+    .btn-ghs {
+      background-color: var(--ghs-red);
+      color: #ffffff;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-ghs:hover {
+      background-color: var(--ghs-red-dark);
+      transform: translateY(-2px);
+    }
+
+    /* View Transitions */
+    .view-panel {
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Filter Pills for Projects */
+    .filter-chip.active {
+      background: linear-gradient(135deg, var(--divicom-navy) 0%, var(--divicom-royal) 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       TOP NAVIGATION BAR (BRAND LOGO, DESKTOP NAV, THEME TOGGLE, HAMBURGER)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo + Name -->
+      <button
+        type="button"
+        onclick="switchView('home')"
+        class="flex items-center gap-3 text-left group focus:outline-none"
+        aria-label="Divicom Global Services Limited Home"
+      >
+        <!-- Crisp Official Mark Emblem (Helm & Metallic Arc + GHS Red Square Accent) -->
+        <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center shrink-0">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="15" cy="18" r="9.5" stroke="#06215C" stroke-width="2.6" />
+            <circle cx="15" cy="18" r="3.2" fill="#0D47A1" />
+            <line x1="15" y1="4.5" x2="15" y2="31.5" stroke="#06215C" stroke-width="2" />
+            <line x1="2.5" y1="18" x2="27.5" y2="18" stroke="#06215C" stroke-width="2" />
+            <path d="M22.5 6.5C27.2 10.2 28.5 16.2 26.2 22.2L22.5 29.5" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-heading font-extrabold text-sm sm:text-base tracking-tight" style="color: var(--text-main);">
+            DIVICOM <span style="color: var(--divicom-blue);">GLOBAL</span>
+          </div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+            Services Limited
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Main Navigation">
+        <button type="button" class="nav-btn" data-nav="home" onclick="switchView('home')" aria-current="page">Home</button>
+        <button type="button" class="nav-btn" data-nav="about" onclick="switchView('about')">About Us</button>
+        <button type="button" class="nav-btn" data-nav="services" onclick="switchView('services')">Our Services</button>
+        <button type="button" class="nav-btn" data-nav="partner-ghs" onclick="switchView('partner-ghs')">Our Partners</button>
+        <button type="button" class="nav-btn" data-nav="contact" onclick="switchView('contact')">Contact Us</button>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Mobile Hamburger -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          data-theme-toggle
+          onclick="toggleTheme()"
+          class="w-10 h-10 rounded-xl flex items-center justify-center border transition hover:scale-105"
+          style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--text-main);"
+          aria-label="Toggle Light or Dark Mode"
+          title="Toggle Light or Dark Mode"
+        >
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg class="icon-sun w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg class="icon-moon w-5 h-5" style="color: var(--divicom-navy);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuToggle"
+          onclick="toggleMobileMenu()"
+          class="md:hidden w-10 h-10 rounded-xl flex items-center justify-center border"
+          style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--text-main);"
+          aria-label="Open Mobile Menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          <svg id="hamburgerIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="closeIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Menu -->
+    <div
+      id="mobileNavDrawer"
+      class="md:hidden hidden border-t px-4 py-4 space-y-1.5"
+      style="background-color: var(--bg-page); border-color: var(--border-soft);"
+    >
+      <button type="button" onclick="mobileNavigate('home')" class="w-full text-left px-3.5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-between hover:bg-blue-500/10" style="color: var(--text-main);">
+        <span>Home</span>
+        <span class="text-xs opacity-60">&rarr;</span>
+      </button>
+      <button type="button" onclick="mobileNavigate('about')" class="w-full text-left px-3.5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-between hover:bg-blue-500/10" style="color: var(--text-main);">
+        <span>About Us</span>
+        <span class="text-xs opacity-60">&rarr;</span>
+      </button>
+      <button type="button" onclick="mobileNavigate('services')" class="w-full text-left px-3.5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-between hover:bg-blue-500/10" style="color: var(--text-main);">
+        <span>Our Services</span>
+        <span class="text-xs opacity-60">&rarr;</span>
+      </button>
+      <button type="button" onclick="mobileNavigate('partner-ghs')" class="w-full text-left px-3.5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-between hover:bg-red-500/10" style="color: var(--ghs-red);">
+        <span>Our Partners (GHS)</span>
+        <span class="text-xs opacity-75">&rarr;</span>
+      </button>
+      <button type="button" onclick="mobileNavigate('contact')" class="w-full text-left px-3.5 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-between hover:bg-blue-500/10" style="color: var(--text-main);">
+        <span>Contact Us</span>
+        <span class="text-xs opacity-60">&rarr;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN MULTI-VIEW CONTAINER
+       ======================================================================== -->
+  <main id="mainContent">
+
+    <!-- ----------------------------------------------------------------------
+         PAGE 1: HOME
+         ---------------------------------------------------------------------- -->
+    <section id="view-home" class="view-panel active">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden text-white py-16 sm:py-24" style="background: linear-gradient(125deg, #03112e 0%, #06215c 52%, #0b3c96 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 border border-white/20 text-blue-200">
+              <span>Oil &amp; Gas</span>
+              <span class="opacity-50">|</span>
+              <span>Civil &amp; Building Construction</span>
+              <span class="opacity-50">|</span>
+              <span>Project Management</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight text-white">
+              Building with Purpose. Delivering with Excellence.
+            </h1>
+
+            <p class="text-base sm:text-lg text-blue-100/95 max-w-2xl">
+              <strong>Divicom Global Services Limited</strong> is committed to delivering excellence across the Oil &amp; Gas, Civil &amp; Building Construction, and Project Management sectors—combining professionalism, innovation, and a commitment to quality to deliver reliable solutions that create lasting value.
+            </p>
+
+            <div class="flex flex-wrap gap-3.5 pt-1">
+              <button type="button" onclick="switchView('services')" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-white text-[#06215C] hover:bg-blue-50 transition shadow-md">
+                Our Services
+              </button>
+              <button type="button" onclick="switchView('partner-ghs')" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-[#C6281C] text-white hover:bg-[#9E1E14] transition shadow-md">
+                Our Strategic Partner: GHS
+              </button>
+              <button type="button" onclick="switchView('contact')" class="px-6 py-3.5 rounded-xl font-semibold text-sm border border-white/35 text-white hover:bg-white/10 transition">
+                Request a Consultation
+              </button>
+            </div>
+          </div>
+
+          <!-- Executive Corporate & Leadership Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl p-6 sm:p-7 bg-white/10 border border-white/20 backdrop-blur-md shadow-2xl space-y-5">
+              <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-blue-200 font-semibold">Corporate Overview</div>
+                  <div class="text-xl font-bold text-white mt-0.5">Divicom Global Services Limited</div>
+                  <div class="text-xs text-blue-200">Engineering, Construction &amp; Project Management</div>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-blue-200 font-heading font-extrabold text-base">
+                  DG
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-sm text-blue-100">
+                <div class="flex items-start gap-2.5">
+                  <span class="text-sky-300 font-bold">&#9670;</span>
+                  <span><strong>Core Operations:</strong> Oil &amp; Gas, Civil &amp; Building Construction, Project Management</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-sky-300 font-bold">&#9670;</span>
+                  <span><strong>Official Email:</strong> DivicomglobalservicesLTD@gmail.com</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-sky-300 font-bold">&#9670;</span>
+                  <span><strong>Strategic Partner:</strong> Global Housing Solutions (GHS) Serial Building System</span>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button type="button" onclick="switchView('about')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/15 hover:bg-white/25 text-white transition flex items-center justify-between">
+                  <span>Learn More About Divicom Global</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Business Sectors & Services Preview -->
+      <div class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <span class="eyebrow-pill mb-3">Main Business Sectors</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">Services Preview</h2>
+            <p style="color: var(--text-sub);">
+              Divicom Global Services Limited delivers technical execution and project governance across energy, civil and building construction, and turnkey project management.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="surface-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v6"/><path d="M6 8h12"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 14h8"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Oil &amp; Gas</h3>
+              <p class="text-sm mb-4" style="color: var(--text-sub);">
+                Technical field support, site infrastructure, logistics coordination, and facility maintenance for energy operations.
+              </p>
+              <button type="button" onclick="switchView('services')" class="text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1" style="color: var(--divicom-blue);">
+                <span>View Details</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Civil Engineering &amp; Construction</h3>
+              <p class="text-sm mb-4" style="color: var(--text-sub);">
+                Roads, drainage, concrete works, earthworks, and durable civil infrastructure built to engineering standards.
+              </p>
+              <button type="button" onclick="switchView('services')" class="text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1" style="color: var(--divicom-blue);">
+                <span>View Details</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 10.5 12 3l9 7.5V21H3v-10.5z"/><path d="M9 21v-6h6v6"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Building Construction</h3>
+              <p class="text-sm mb-4" style="color: var(--text-sub);">
+                Residential housing, commercial and public facilities, and serial uPVC-concrete building systems with GHS.
+              </p>
+              <button type="button" onclick="switchView('services')" class="text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1" style="color: var(--divicom-blue);">
+                <span>View Details</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-pill-bg); color: var(--accent-pill-text);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Project Management</h3>
+              <p class="text-sm mb-4" style="color: var(--text-sub);">
+                Structured planning, cost and schedule control, quality assurance, safety oversight, and turnkey delivery.
+              </p>
+              <button type="button" onclick="switchView('services')" class="text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1" style="color: var(--divicom-blue);">
+                <span>View Details</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategic Partners Preview (GHS) -->
+      <div class="ghs-zone py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="ghs-pill">Official Strategic Partner</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" style="color: var(--ghs-charcoal);">
+              Global Housing Solutions (GHS) &mdash; Serial Construction Technology
+            </h2>
+            <p class="text-sm sm:text-base" style="color: var(--ghs-charcoal);">
+              In strategic partnership with <strong>Global Housing Solutions (GHS)</strong>, Divicom Global Services Limited connects clients with patented uPVC-concrete serial construction (&ldquo;clip, fill &amp; connect&rdquo;), backed by +400,000 GHS buildings worldwide, 1-week housing unit construction time benchmarks, and an 80+ year lifespan.
+            </p>
+            <div class="pt-1">
+              <button type="button" onclick="switchView('partner-ghs')" class="btn-ghs px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+                <span>Visit Our Partners Page (GHS)</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="ghs-card rounded-xl p-5 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+              <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--ghs-red);">+400.000</div>
+              <div class="text-xs font-semibold mt-1">GHS Buildings Worldwide</div>
+            </div>
+            <div class="ghs-card rounded-xl p-5 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+              <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--ghs-red);">1 Week</div>
+              <div class="text-xs font-semibold mt-1">1 Housing Unit Construction</div>
+            </div>
+            <div class="ghs-card rounded-xl p-5 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+              <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--ghs-red);">80+ Years</div>
+              <div class="text-xs font-semibold mt-1">Structural Lifespan</div>
+            </div>
+            <div class="ghs-card rounded-xl p-5 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+              <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--ghs-red);">8 Plants</div>
+              <div class="text-xs font-semibold mt-1">South America &amp; Austria</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call To Action Band -->
+      <div class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="surface-card rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <span class="eyebrow-pill">Partner With Us</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">Ready to Discuss Your Next Project?</h2>
+              <p class="text-sm sm:text-base" style="color: var(--text-sub);">
+                Connect with Divicom Global Services Limited for oil and gas support, civil and building construction, project management, or strategic serial construction solutions with GHS.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button type="button" onclick="switchView('contact')" class="btn-divicom px-6 py-3.5 rounded-xl font-semibold text-sm cursor-pointer">
+                Contact Us
+              </button>
+              <a href="https://wa.me/2348064498188" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl font-semibold text-sm border transition inline-flex items-center justify-center" style="border-color: var(--border-strong); color: var(--text-main);">
+                WhatsApp 08064498188
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE 2: ABOUT US
+         ---------------------------------------------------------------------- -->
+    <section id="view-about" class="view-panel">
+      <div class="py-12 sm:py-16 text-white" style="background: linear-gradient(125deg, #041538 0%, #06215c 60%, #0d47a1 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-blue-100 mb-3">
+            About Divicom Global Services Limited
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">About Us</h1>
+          <p class="text-blue-100 max-w-3xl text-base sm:text-lg">
+            Delivering dependable engineering, construction, and project management solutions across Nigeria and international markets.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <!-- Required Company Introduction Statement -->
+          <div class="surface-card rounded-2xl p-7 sm:p-10 border-l-4" style="border-left-color: var(--divicom-blue);">
+            <span class="eyebrow-pill mb-3">Company Introduction</span>
+            <p class="text-lg sm:text-xl font-semibold leading-relaxed mb-3" style="color: var(--text-main);">
+              Divicom Global Services Limited is committed to delivering excellence across the Oil &amp; Gas, Civil &amp; Building Construction, and Project Management sectors.
+            </p>
+            <p class="text-base sm:text-lg leading-relaxed mb-4" style="color: var(--text-sub);">
+              We combine professionalism, innovation and a commitment to quality to deliver reliable solutions that create lasting value.
+            </p>
+            <p class="text-base sm:text-lg font-extrabold tracking-tight" style="color: var(--divicom-blue);">
+              Building with purpose. Delivering with excellence.
+            </p>
+          </div>
+
+          <!-- Who We Are, Mission, Vision -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="surface-card rounded-2xl p-7">
+              <span class="eyebrow-pill mb-3">01 &bull; Identity</span>
+              <h2 class="text-xl font-bold mb-3">Who We Are</h2>
+              <p class="text-sm leading-relaxed" style="color: var(--text-sub);">
+                Divicom Global Services Limited is an engineering, construction, and project management enterprise serving clients across Oil &amp; Gas, Civil &amp; Building Construction, and Project Management, supported by our strategic partnership with Global Housing Solutions (GHS).
+              </p>
+            </div>
+
+            <div class="surface-card rounded-2xl p-7">
+              <span class="eyebrow-pill mb-3">02 &bull; Purpose</span>
+              <h2 class="text-xl font-bold mb-3">Our Mission</h2>
+              <p class="text-sm leading-relaxed" style="color: var(--text-sub);">
+                To execute every project safely, efficiently, and to high quality standards by uniting disciplined project management, sound engineering, and innovative building methods that create enduring value for clients and communities.
+              </p>
+            </div>
+
+            <div class="surface-card rounded-2xl p-7">
+              <span class="eyebrow-pill mb-3">03 &bull; Direction</span>
+              <h2 class="text-xl font-bold mb-3">Our Vision</h2>
+              <p class="text-sm leading-relaxed" style="color: var(--text-sub);">
+                To be a trusted, forward-looking engineering, construction, and project management company recognized across Nigeria and international markets for reliability, innovation, and sustainable delivery.
+              </p>
+            </div>
+          </div>
+
+          <!-- Our Core Values & Commitment to Excellence -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <div class="lg:col-span-6 surface-card rounded-2xl p-7">
+              <span class="eyebrow-pill mb-3">Core Principles</span>
+              <h2 class="text-2xl font-bold mb-4">Our Core Values</h2>
+              <ul class="space-y-3 text-sm" style="color: var(--text-sub);">
+                <li><strong style="color: var(--text-main);">Professionalism:</strong> Clear accountability, ethical conduct, and disciplined execution at every project stage.</li>
+                <li><strong style="color: var(--text-main);">Innovation:</strong> Adopting modern, efficient construction systems—including GHS serial building solutions—where they add practical value.</li>
+                <li><strong style="color: var(--text-main);">Quality &amp; Safety:</strong> Prioritizing workmanship integrity, regulatory compliance, and safe working practices.</li>
+                <li><strong style="color: var(--text-main);">Collaboration:</strong> Building strong strategic partnerships and transparent stakeholder relationships.</li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-6 surface-card rounded-2xl p-7">
+              <span class="eyebrow-pill mb-3">Execution Standard</span>
+              <h2 class="text-2xl font-bold mb-4">Our Commitment to Excellence</h2>
+              <p class="text-sm leading-relaxed mb-4" style="color: var(--text-sub);">
+                Every engagement undertaken by Divicom Global Services Limited is guided by structured planning, clear communication, and thorough oversight from initial scope definition through handover.
+              </p>
+              <p class="text-sm leading-relaxed" style="color: var(--text-sub);">
+                Whether supporting oil and gas operations, constructing civil and building works, managing complex project schedules, or deploying serial building systems alongside GHS, we focus on dependable performance and lasting value.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE 3: OUR SERVICES
+         ---------------------------------------------------------------------- -->
+    <section id="view-services" class="view-panel">
+      <div class="py-12 sm:py-16 text-white" style="background: linear-gradient(125deg, #041538 0%, #06215c 60%, #0d47a1 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-blue-100 mb-3">
+            Divicom Capabilities
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Our Core Service Divisions</h1>
+          <p class="text-blue-100 max-w-3xl text-base sm:text-lg">
+            Delivering integrated solutions across Oil &amp; Gas, Civil Engineering &amp; Construction, Building Construction, and Project Management.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- 1. Oil & Gas -->
+          <div class="surface-card rounded-2xl p-7">
+            <span class="eyebrow-pill mb-3">Division 01</span>
+            <h2 class="text-2xl font-bold mb-3">Oil &amp; Gas Services</h2>
+            <p class="text-sm mb-4" style="color: var(--text-sub);">
+              Dependable engineering, civil/structural support, logistics, and operational facility services built around strict safety and asset integrity standards.
+            </p>
+            <ul class="space-y-2 text-sm" style="color: var(--text-sub);">
+              <li>&#10003; Field facility civil &amp; structural maintenance and upgrades</li>
+              <li>&#10003; Access corridors, site preparation, and ancillary infrastructure</li>
+              <li>&#10003; Technical procurement, supply logistics, and operational support</li>
+              <li>&#10003; Rapid-deployment accommodation and base camp buildings</li>
+            </ul>
+          </div>
+
+          <!-- 2. Civil Engineering & Construction -->
+          <div class="surface-card rounded-2xl p-7">
+            <span class="eyebrow-pill mb-3">Division 02</span>
+            <h2 class="text-2xl font-bold mb-3">Civil Engineering &amp; Construction</h2>
+            <p class="text-sm mb-4" style="color: var(--text-sub);">
+              Durable public and private civil infrastructure engineered to handle heavy loads, stormwater runoff, and long-term environmental exposure.
+            </p>
+            <ul class="space-y-2 text-sm" style="color: var(--text-sub);">
+              <li>&#10003; Road construction, paving, walkways, and estate access networks</li>
+              <li>&#10003; Stormwater drainage channels, culverts, and erosion control</li>
+              <li>&#10003; Reinforced concrete foundations, slabs, and retaining structures</li>
+              <li>&#10003; Earthworks, site grading, and utility trenching</li>
+            </ul>
+          </div>
+
+          <!-- 3. Building Construction -->
+          <div class="surface-card rounded-2xl p-7">
+            <span class="eyebrow-pill mb-3">Division 03</span>
+            <h2 class="text-2xl font-bold mb-3">Building Construction</h2>
+            <p class="text-sm mb-4" style="color: var(--text-sub);">
+              Residential estates, commercial offices, public buildings, and high-efficiency serial construction systems delivered in partnership with GHS.
+            </p>
+            <ul class="space-y-2 text-sm" style="color: var(--text-sub);">
+              <li>&#10003; Residential housing developments, apartments, and staff quarters</li>
+              <li>&#10003; Commercial office buildings, warehouses, and industrial hubs</li>
+              <li>&#10003; Schools, clinics, hospitals, and community infrastructure</li>
+              <li>&#10003; uPVC-concrete serial construction via Global Housing Solutions (GHS)</li>
+              <li>&#10003; Turnkey component manufacturing plant coordination with GHS</li>
+            </ul>
+          </div>
+
+          <!-- 4. Project Management -->
+          <div class="surface-card rounded-2xl p-7">
+            <span class="eyebrow-pill mb-3">Division 04</span>
+            <h2 class="text-2xl font-bold mb-3">Project Management</h2>
+            <p class="text-sm mb-4" style="color: var(--text-sub);">
+              Disciplined lifecycle governance ensuring schedule reliability, budget control, quality compliance, and seamless handover.
+            </p>
+            <ul class="space-y-2 text-sm" style="color: var(--text-sub);">
+              <li>&#10003; Project planning, scheduling, and critical-path tracking</li>
+              <li>&#10003; Cost estimation, budget control, and procurement coordination</li>
+              <li>&#10003; Quality assurance/quality control (QA/QC) and HSE monitoring</li>
+              <li>&#10003; Stakeholder reporting, risk management, and commissioning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         VIEW 3: PROJECTS
+         ---------------------------------------------------------------------- -->
+    <section id="view-projects" class="view-panel">
+      <div class="py-12 sm:py-16 text-white" style="background: linear-gradient(125deg, #041538 0%, #06215c 60%, #0d47a1 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-blue-100 mb-3">
+            Portfolio &amp; Global References
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Projects &amp; Reference Applications</h1>
+          <p class="text-blue-100 max-w-3xl text-base sm:text-lg">
+            Explore Divicom&rsquo;s core engineering and construction project categories alongside international GHS serial building reference deployments.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Interactive Sector Filter -->
+          <div class="flex flex-wrap gap-2.5 mb-10" role="group" aria-label="Filter projects by sector">
+            <button type="button" data-filter="all" onclick="filterProjects('all')" class="filter-chip active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition" style="border-color: var(--border-strong);">
+              All Sectors
+            </button>
+            <button type="button" data-filter="divicom" onclick="filterProjects('divicom')" class="filter-chip px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition" style="border-color: var(--border-strong); color: var(--text-sub);">
+              Divicom Core Sectors
+            </button>
+            <button type="button" data-filter="ghs" onclick="filterProjects('ghs')" class="filter-chip px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition" style="border-color: var(--border-strong); color: var(--text-sub);">
+              GHS Serial References
+            </button>
+          </div>
+
+          <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Divicom Card 1 -->
+            <article class="project-item surface-card rounded-2xl p-6 flex flex-col justify-between" data-sector="divicom">
+              <div>
+                <span class="eyebrow-pill mb-3">Oil &amp; Gas Sector</span>
+                <h3 class="text-xl font-bold mb-2">Energy Facility &amp; Field Support</h3>
+                <p class="text-sm mb-4" style="color: var(--text-sub);">
+                  Civil works, access infrastructure, logistics coordination, and technical support aligned with oil and gas operational standards.
+                </p>
+              </div>
+              <div class="text-xs font-semibold pt-3 border-t" style="border-color: var(--border-soft); color: var(--text-muted);">
+                Divicom Global Services Limited
+              </div>
+            </article>
+
+            <!-- Divicom Card 2 -->
+            <article class="project-item surface-card rounded-2xl p-6 flex flex-col justify-between" data-sector="divicom">
+              <div>
+                <span class="eyebrow-pill mb-3">Civil &amp; Project Management</span>
+                <h3 class="text-xl font-bold mb-2">Infrastructure &amp; Turnkey Governance</h3>
+                <p class="text-sm mb-4" style="color: var(--text-sub);">
+                  Roadways, drainage networks, structural foundations, and end-to-end project management from planning through commissioning.
+                </p>
+              </div>
+              <div class="text-xs font-semibold pt-3 border-t" style="border-color: var(--border-soft); color: var(--text-muted);">
+                Divicom Global Services Limited
+              </div>
+            </article>
+
+            <!-- GHS Reference 1 -->
+            <article class="project-item ghs-card rounded-2xl p-6 flex flex-col justify-between border-t-4" style="border-top-color: var(--ghs-red);" data-sector="ghs">
+              <div>
+                <span class="ghs-pill mb-3">GHS Reference &bull; Peru</span>
+                <h3 class="text-xl font-bold mb-2">Chincha Serial Housing Community</h3>
+                <p class="text-sm mb-4" style="color: var(--text-sub);">
+                  Large-scale master-planned serial housing deployment utilizing GHS uPVC-concrete technology for rapid, durable residential delivery.
+                </p>
+              </div>
+              <div class="text-xs font-semibold pt-3 border-t" style="border-color: var(--ghs-border); color: var(--ghs-red);">
+                Global Housing Solutions (GHS)
+              </div>
+            </article>
+
+            <!-- GHS Reference 2 -->
+            <article class="project-item ghs-card rounded-2xl p-6 flex flex-col justify-between border-t-4" style="border-top-color: var(--ghs-red);" data-sector="ghs">
+              <div>
+                <span class="ghs-pill mb-3">GHS Reference &bull; Angola (2025)</span>
+                <h3 class="text-xl font-bold mb-2">Luanda Office Building</h3>
+                <p class="text-sm mb-4" style="color: var(--text-sub);">
+                  Commercial and administrative facility constructed with GHS system components engineered for long-term structural durability.
+                </p>
+              </div>
+              <div class="text-xs font-semibold pt-3 border-t" style="border-color: var(--ghs-border); color: var(--ghs-red);">
+                Global Housing Solutions (GHS)
+              </div>
+            </article>
+
+            <!-- GHS Reference 3 -->
+            <article class="project-item ghs-card rounded-2xl p-6 flex flex-col justify-between border-t-4" style="border-top-color: var(--ghs-red);" data-sector="ghs">
+              <div>
+                <span class="ghs-pill mb-3">GHS Reference &bull; Public Infrastructure</span>
+                <h3 class="text-xl font-bold mb-2">Schools, Clinics &amp; Institutional Buildings</h3>
+                <p class="text-sm mb-4" style="color: var(--text-sub);">
+                  GHS serial construction supports schools, kindergartens, universities, hospitals, clinics, apartments, and labour camps worldwide.
+                </p>
+              </div>
+              <div class="text-xs font-semibold pt-3 border-t" style="border-color: var(--ghs-border); color: var(--ghs-red);">
+                Global Housing Solutions (GHS)
+              </div>
+            </article>
+
+            <!-- GHS Reference 4 -->
+            <article class="project-item ghs-card rounded-2xl p-6 flex flex-col justify-between border-t-4" style="border-top-color: var(--ghs-red);" data-sector="ghs">
+              <div>
+                <span class="ghs-pill mb-3">GHS Reference &bull; Turnkey Plants</span>
+                <h3 class="text-xl font-bold mb-2">Automated Component Manufacturing</h3>
+                <p class="text-sm mb-4" style="color: var(--text-sub);">
+                  8 realized turnkey production plants across South America and Austria manufacturing walls, windows, doors, and roof panels.
+                </p>
+              </div>
+              <div class="text-xs font-semibold pt-3 border-t" style="border-color: var(--ghs-border); color: var(--ghs-red);">
+                Global Housing Solutions (GHS)
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE 4: OUR PARTNERS (OFFICIAL STRATEGIC PARTNER GHS)
+         ---------------------------------------------------------------------- -->
+    <section id="view-partner-ghs" class="view-panel ghs-zone">
+      <div class="py-12 sm:py-16 border-b" style="background: linear-gradient(125deg, #241918 0%, #5e1712 60%, #9e1e14 100%); border-color: var(--ghs-border); color: #ffffff;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-red-100 mb-3">
+              Official Strategic Partner of Divicom Global Services Limited
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">
+              GHS &mdash; Global Housing Solutions
+            </h1>
+            <p class="text-red-100 max-w-2xl text-sm sm:text-base">
+              Innovative, patented uPVC-concrete system solutions in serial construction for safe, sustainable housing and public infrastructure.
+            </p>
+          </div>
+
+          <!-- Official GHS Emblem Mark -->
+          <div class="bg-white text-[#2E3438] px-5 py-4 rounded-2xl shadow-lg flex items-center gap-3.5 shrink-0">
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="3" width="38" height="38" rx="4" stroke="#C6281C" stroke-width="3.5" />
+              <polygon points="22,10 11,18 33,18" fill="#C6281C" />
+              <rect x="12" y="21" width="20" height="12" fill="#C6281C" />
+            </svg>
+            <div>
+              <div class="font-heading font-extrabold text-xl tracking-tight" style="color: #8D9598;">GHS</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#3E4346]">Global Housing Solutions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <!-- Partnership Context & GHS Key Metrics -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 ghs-card rounded-2xl p-7 space-y-4">
+              <span class="ghs-pill">Strategic Alliance</span>
+              <h2 class="text-2xl font-bold">Divicom &amp; GHS Collaboration</h2>
+              <p class="text-sm sm:text-base" style="color: var(--text-sub);">
+                <strong>Divicom Global Services Limited</strong> partners strategically with <strong>Global Housing Solutions (GHS)</strong> to bring high-speed, sustainable serial building systems and project execution together—supporting residential estates, schools, healthcare buildings, offices, and industrial developments.
+              </p>
+              <p class="text-sm sm:text-base" style="color: var(--text-sub);">
+                GHS&rsquo;s patented <strong>ClipPlus.c</strong> technology follows a streamlined three-step process—<strong>&ldquo;clip, fill &amp; connect&rdquo;</strong>—using uPVC profiles filled with locally-sourced materials such as reinforced concrete, sand, or recycled construction material.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+              <div class="ghs-card rounded-2xl p-6 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+                <div class="text-3xl font-extrabold" style="color: var(--ghs-red);">+400.000</div>
+                <div class="text-xs font-semibold mt-1.5">GHS Buildings Worldwide</div>
+              </div>
+              <div class="ghs-card rounded-2xl p-6 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+                <div class="text-3xl font-extrabold" style="color: var(--ghs-red);">1 Week</div>
+                <div class="text-xs font-semibold mt-1.5">1 Housing Unit Construction Time</div>
+              </div>
+              <div class="ghs-card rounded-2xl p-6 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+                <div class="text-3xl font-extrabold" style="color: var(--ghs-red);">80+ Years</div>
+                <div class="text-xs font-semibold mt-1.5">Lifespan of GHS Buildings</div>
+              </div>
+              <div class="ghs-card rounded-2xl p-6 text-center border-t-4" style="border-top-color: var(--ghs-red);">
+                <div class="text-3xl font-extrabold" style="color: var(--ghs-red);">8 Plants</div>
+                <div class="text-xs font-semibold mt-1.5">Turnkey Plants in South America &amp; Austria</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ClipPlus.c Three Steps -->
+          <div>
+            <h3 class="text-2xl font-bold mb-6">ClipPlus.c &mdash; Three Simple Steps</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="ghs-card rounded-2xl p-6 border-l-4" style="border-left-color: var(--ghs-red);">
+                <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color: var(--ghs-red);">01 &bull; Clip</div>
+                <h4 class="text-lg font-bold mb-2">Easy Clipping System</h4>
+                <p class="text-sm" style="color: var(--text-sub);">
+                  Flexible combination of profiles with no plastering or painting required on finished wall surfaces.
+                </p>
+              </div>
+              <div class="ghs-card rounded-2xl p-6 border-l-4" style="border-left-color: var(--ghs-red);">
+                <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color: var(--ghs-red);">02 &bull; Fill</div>
+                <h4 class="text-lg font-bold mb-2">Locally-Sourced Material</h4>
+                <p class="text-sm" style="color: var(--text-sub);">
+                  Filled with locally-sourced building material per regional specifications (reinforced concrete, sand, recycled construction material).
+                </p>
+              </div>
+              <div class="ghs-card rounded-2xl p-6 border-l-4" style="border-left-color: var(--ghs-red);">
+                <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color: var(--ghs-red);">03 &bull; Connect</div>
+                <h4 class="text-lg font-bold mb-2">Simple Connections</h4>
+                <p class="text-sm" style="color: var(--text-sub);">
+                  Preinstalled connections for water, sewage, and power—no slitting or chiselling of walls.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lean, Smart, Sustainable Benefits -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="ghs-card rounded-2xl p-6">
+              <h4 class="text-lg font-bold mb-3" style="color: var(--ghs-red);">Lean</h4>
+              <ul class="space-y-1.5 text-sm" style="color: var(--text-sub);">
+                <li>&bull; Short construction time</li>
+                <li>&bull; No heavy construction equipment</li>
+                <li>&bull; Simple water &amp; electricity installation</li>
+                <li>&bull; Consistent building quality</li>
+                <li>&bull; Reduced planning &amp; construction costs</li>
+              </ul>
+            </div>
+            <div class="ghs-card rounded-2xl p-6">
+              <h4 class="text-lg font-bold mb-3" style="color: var(--ghs-red);">Smart</h4>
+              <ul class="space-y-1.5 text-sm" style="color: var(--text-sub);">
+                <li>&bull; Solar reflecting &amp; flame retardant</li>
+                <li>&bull; Water &amp; salt-water resistant</li>
+                <li>&bull; Protects against cracking &amp; erosion</li>
+                <li>&bull; Stability against hurricanes, earthquakes &amp; floods</li>
+              </ul>
+            </div>
+            <div class="ghs-card rounded-2xl p-6">
+              <h4 class="text-lg font-bold mb-3" style="color: var(--ghs-red);">Sustainable</h4>
+              <ul class="space-y-1.5 text-sm" style="color: var(--text-sub);">
+                <li>&bull; Community building with unskilled workers</li>
+                <li>&bull; 80+ years structural lifespan</li>
+                <li>&bull; Integration with local material supply</li>
+                <li>&bull; Tailored layouts, filling &amp; colors</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE 5: CONTACT US
+         ---------------------------------------------------------------------- -->
+    <section id="view-contact" class="view-panel">
+      <div class="py-12 sm:py-16 text-white" style="background: linear-gradient(125deg, #041538 0%, #06215c 60%, #0d47a1 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-blue-100 mb-3">
+            Connect With Us
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Contact Us</h1>
+          <p class="text-blue-100 max-w-2xl text-base sm:text-lg">
+            Reach Divicom Global Services Limited directly by phone, WhatsApp, email, or social channels, or submit an inquiry using the form below.
+          </p>
+        </div>
+      </div>
+
+      <div class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Official Contact Details -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="surface-card rounded-2xl p-6 space-y-4">
+              <h2 class="text-xl font-bold">Divicom Global Services Limited</h2>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">Phone Number</div>
+                <a href="tel:+2348064498188" class="text-base font-bold mt-0.5 inline-block underline" style="color: var(--divicom-blue);">
+                  08064498188
+                </a>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">WhatsApp Number</div>
+                <a href="https://wa.me/2348064498188" target="_blank" rel="noopener noreferrer" class="text-sm font-bold mt-0.5 inline-flex items-center gap-1.5 underline" style="color: var(--divicom-blue);">
+                  <span>08064498188 (Chat on WhatsApp)</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">Official Email Address</div>
+                <a href="mailto:DivicomglobalservicesLTD@gmail.com" class="text-sm font-semibold mt-0.5 inline-block underline break-all" style="color: var(--divicom-blue);">
+                  DivicomglobalservicesLTD@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-muted);">Social Media Channels</div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://www.instagram.com/Divicomltd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-2 transition hover:scale-105"
+                    style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-main);"
+                    aria-label="Divicom Global Services Limited on Instagram (@Divicomltd)"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <span>Instagram: @Divicomltd</span>
+                  </a>
+
+                  <a
+                    href="https://www.tiktok.com/@Divicomltd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-2 transition hover:scale-105"
+                    style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-main);"
+                    aria-label="Divicom Global Services Limited on TikTok (@Divicomltd)"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                    </svg>
+                    <span>TikTok: @Divicomltd</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Functional Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="surface-card rounded-2xl p-6 sm:p-8">
+              <h2 class="text-2xl font-bold mb-1.5">Send a Message</h2>
+              <p class="text-sm mb-6" style="color: var(--text-sub);">
+                Fill out the inquiry form below. Your submission is validated and can be sent directly via email to <strong>DivicomglobalservicesLTD@gmail.com</strong> or WhatsApp.
+              </p>
+
+              <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="senderName" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Name *</label>
+                    <input
+                      id="senderName"
+                      type="text"
+                      required
+                      placeholder="Your full name"
+                      class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none"
+                      style="background-color: var(--bg-page); border-color: var(--border-strong); color: var(--text-main);"
+                    />
+                  </div>
+                  <div>
+                    <label for="senderEmail" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Email *</label>
+                    <input
+                      id="senderEmail"
+                      type="email"
+                      required
+                      placeholder="you@example.com"
+                      class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none"
+                      style="background-color: var(--bg-page); border-color: var(--border-strong); color: var(--text-main);"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="senderSubject" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Subject *</label>
+                  <input
+                    id="senderSubject"
+                    type="text"
+                    required
+                    placeholder="Subject of your inquiry"
+                    class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none"
+                    style="background-color: var(--bg-page); border-color: var(--border-strong); color: var(--text-main);"
+                  />
+                </div>
+
+                <div>
+                  <label for="senderMessage" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Message *</label>
+                  <textarea
+                    id="senderMessage"
+                    rows="4"
+                    required
+                    placeholder="Write your message here..."
+                    class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none"
+                    style="background-color: var(--bg-page); border-color: var(--border-strong); color: var(--text-main);"
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-divicom w-full py-3.5 px-6 rounded-xl font-semibold text-sm cursor-pointer">
+                  Submit Message
+                </button>
+
+                <!-- Inline Confirmation & Action Box -->
+                <div id="contactFeedback" class="hidden p-4 rounded-xl text-sm border space-y-2" style="background-color: var(--accent-pill-bg); border-color: var(--border-strong); color: var(--text-main);"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer style="background-color: var(--bg-footer);" class="text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center shrink-0">
+            <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="15" cy="18" r="9.5" stroke="#06215C" stroke-width="2.6" />
+              <circle cx="15" cy="18" r="3.2" fill="#0D47A1" />
+              <line x1="15" y1="4.5" x2="15" y2="31.5" stroke="#06215C" stroke-width="2" />
+              <line x1="2.5" y1="18" x2="27.5" y2="18" stroke="#06215C" stroke-width="2" />
+              <path d="M22.5 6.5C27.2 10.2 28.5 16.2 26.2 22.2L22.5 29.5" stroke="#94A3B8" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="font-heading font-extrabold text-white text-base">Divicom Global Services Limited</span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-400">
+          Committed to delivering excellence across Oil &amp; Gas, Civil &amp; Building Construction, and Project Management. Building with purpose. Delivering with excellence.
+        </p>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-400">
+        <div class="font-bold uppercase tracking-wider text-white mb-2">Quick Navigation</div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1.5">
+          <button type="button" onclick="switchView('home')" class="hover:text-white">Home</button>
+          <button type="button" onclick="switchView('about')" class="hover:text-white">About Us</button>
+          <button type="button" onclick="switchView('services')" class="hover:text-white">Our Services</button>
+          <button type="button" onclick="switchView('partner-ghs')" class="hover:text-white">Our Partners</button>
+          <button type="button" onclick="switchView('contact')" class="hover:text-white">Contact Us</button>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-400">
+        <div class="font-bold uppercase tracking-wider text-white mb-2">Contact &amp; Social</div>
+        <div>Phone: <a href="tel:+2348064498188" class="text-sky-300 hover:underline">08064498188</a></div>
+        <div>WhatsApp: <a href="https://wa.me/2348064498188" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">08064498188</a></div>
+        <div>Email: <a href="mailto:DivicomglobalservicesLTD@gmail.com" class="text-sky-300 hover:underline">DivicomglobalservicesLTD@gmail.com</a></div>
+        <div class="flex items-center gap-4 pt-1">
+          <a href="https://www.instagram.com/Divicomltd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@Divicomltd</span>
+          </a>
+          <a href="https://www.tiktok.com/@Divicomltd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+            <span>@Divicomltd</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <div>&copy; 2026 Divicom Global Services Limited. All Rights Reserved.</div>
+        <div>Official Strategic Partner: Global Housing Solutions (GHS)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CLIENT-SIDE INTERACTIVITY: NAVIGATION, THEME & FORM HANDLING
+       ======================================================================== -->
+  <script>
+    var THEME_STORAGE_KEY = 'divicom-theme-preference';
+    var systemThemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyThemeMode(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+    }
+
+    function toggleTheme() {
+      var current = document.documentElement.getAttribute('data-theme') || 'light';
+      var next = current === 'dark' ? 'light' : 'dark';
+      applyThemeMode(next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+    }
+
+    // Respond to system theme changes if user has not manually set a preference
+    function handleSystemThemeChange(e) {
+      var hasManual = false;
+      try {
+        hasManual = Boolean(localStorage.getItem(THEME_STORAGE_KEY));
+      } catch (err) {
+        hasManual = false;
+      }
+      if (!hasManual) {
+        applyThemeMode(e.matches ? 'dark' : 'light');
+      }
+    }
+
+    if (systemThemeMedia.addEventListener) {
+      systemThemeMedia.addEventListener('change', handleSystemThemeChange);
+    } else if (systemThemeMedia.addListener) {
+      systemThemeMedia.addListener(handleSystemThemeChange);
+    }
+
+    // View Navigation Controller
+    function switchView(viewId) {
+      var panels = document.querySelectorAll('.view-panel');
+      panels.forEach(function (panel) {
+        panel.classList.remove('active');
+      });
+
+      var targetPanel = document.getElementById('view-' + viewId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      var navButtons = document.querySelectorAll('.nav-btn[data-nav]');
+      navButtons.forEach(function (btn) {
+        if (btn.getAttribute('data-nav') === viewId) {
+          btn.setAttribute('aria-current', 'page');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu(forceState) {
+      var drawer = document.getElementById('mobileNavDrawer');
+      var btn = document.getElementById('mobileMenuToggle');
+      var hamIcon = document.getElementById('hamburgerIcon');
+      var closeIcon = document.getElementById('closeIcon');
+      if (!drawer || !btn) return;
+
+      var willOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      if (willOpen) {
+        drawer.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        if (hamIcon) hamIcon.classList.add('hidden');
+        if (closeIcon) closeIcon.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        if (hamIcon) hamIcon.classList.remove('hidden');
+        if (closeIcon) closeIcon.classList.add('hidden');
+      }
+    }
+
+    function mobileNavigate(viewId) {
+      toggleMobileMenu(false);
+      switchView(viewId);
+    }
+
+    // Project Sector Filtering
+    function filterProjects(sector) {
+      var chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function (chip) {
+        if (chip.getAttribute('data-filter') === sector) {
+          chip.classList.add('active');
+          chip.style.color = '#ffffff';
+        } else {
+          chip.classList.remove('active');
+          chip.style.color = 'var(--text-sub)';
+        }
+      });
+
+      var cards = document.querySelectorAll('.project-item');
+      cards.forEach(function (card) {
+        var cardSector = card.getAttribute('data-sector');
+        if (sector === 'all' || cardSector === sector) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Contact Form Handler
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      var nameEl = document.getElementById('senderName');
+      var emailEl = document.getElementById('senderEmail');
+      var subjectEl = document.getElementById('senderSubject');
+      var messageEl = document.getElementById('senderMessage');
+      var feedbackEl = document.getElementById('contactFeedback');
+
+      if (!nameEl || !emailEl || !subjectEl || !messageEl || !feedbackEl) return;
+
+      var name = nameEl.value.trim();
+      var email = emailEl.value.trim();
+      var subject = subjectEl.value.trim();
+      var message = messageEl.value.trim();
+
+      var bodyText = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      var mailtoHref =
+        'mailto:DivicomglobalservicesLTD@gmail.com?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(bodyText);
+
+      var whatsappHref =
+        'https://wa.me/2348064498188?text=' +
+        encodeURIComponent('Subject: ' + subject + '\n' + bodyText);
+
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.innerHTML =
+        '<div class="font-bold">Message Prepared for Divicom Global Services Limited</div>' +
+        '<p>Thank you, <strong>' +
+        escapeHtml(name) +
+        '</strong>. Your inquiry regarding <strong>&ldquo;' +
+        escapeHtml(subject) +
+        '&rdquo;</strong> is ready to send to <strong>DivicomglobalservicesLTD@gmail.com</strong>.</p>' +
+        '<div class="flex flex-wrap gap-3 pt-1">' +
+        '<a href="' +
+        mailtoHref +
+        '" class="font-bold underline" style="color: var(--divicom-blue);">Send via Email App</a>' +
+        '<a href="' +
+        whatsappHref +
+        '" target="_blank" rel="noopener noreferrer" class="font-bold underline" style="color: var(--divicom-blue);">Send via WhatsApp (08064498188)</a>' +
+        '</div>';
+
+      event.target.reset();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
